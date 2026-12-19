@@ -1,0 +1,2916 @@
+```html
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Isaac Money — A plataforma premium de ideias de negócio. Transforme ideias em negócios milionários com curadoria profissional, ferramentas de IA e roadmap completo.">
+  <meta name="theme-color" content="#05070d">
+  <title>Isaac Money — Plataforma Premium de Ideias de Negócio</title>
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       RESET & VARIÁVEIS
+       ============================================================ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-primary: #05070d;
+      --bg-secondary: #0a0e1a;
+      --bg-tertiary: #121725;
+      --surface: rgba(18, 24, 40, 0.75);
+      --glass: rgba(20, 26, 45, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-border-hover: rgba(139, 122, 255, 0.45);
+      --text-primary: #ffffff;
+      --text-secondary: #a8b2c7;
+      --text-muted: #64748b;
+      --accent: #7c5cff;
+      --accent-2: #a78bfa;
+      --accent-glow: #b8a7ff;
+      --cyan: #00d4ff;
+      --cyan-glow: #67e8f9;
+      --gold: #f5b342;
+      --gold-glow: #ffd966;
+      --success: #10b981;
+      --danger: #ff4d6d;
+      --fire: #ff6b35;
+      --fire-glow: #ff9558;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 25px 60px -12px rgba(0, 0, 0, 0.85);
+      --shadow-glow: 0 0 40px rgba(124, 92, 255, 0.35);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html { scroll-behavior: smooth; background: var(--bg-primary); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      cursor: none;
+      position: relative;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ============================================================
+       CURSOR PERSONALIZADO
+       ============================================================ */
+    .cursor-dot {
+      width: 8px; height: 8px; background: var(--accent-2);
+      border-radius: 50%; position: fixed; pointer-events: none;
+      z-index: 9999; transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s;
+      box-shadow: 0 0 20px var(--accent-2); mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 40px; height: 40px;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%; position: fixed; pointer-events: none;
+      z-index: 9998; transform: translate(-50%, -50%);
+      transition: width 0.25s, height 0.25s, border-color 0.25s, background 0.25s;
+      backdrop-filter: blur(2px);
+    }
+    .cursor-ring.hover {
+      width: 64px; height: 64px;
+      border-color: var(--accent-2);
+      background: rgba(124, 92, 255, 0.12);
+    }
+    @media (hover: none), (max-width: 768px) {
+      body { cursor: auto; }
+      .cursor-dot, .cursor-ring { display: none; }
+    }
+
+    /* ============================================================
+       LOADER
+       ============================================================ */
+    .loader {
+      position: fixed; inset: 0;
+      background: var(--bg-primary);
+      z-index: 10000;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 28px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem; font-weight: 700;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #fff 0%, var(--accent-2) 50%, var(--cyan) 100%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      animation: pulseGlow 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes pulseGlow {
+      0% { opacity: 0.7; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1.02); }
+    }
+    .loader-bar {
+      width: 240px; height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px; overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      border-radius: 10px;
+      animation: loadFill 1.8s ease forwards;
+      box-shadow: 0 0 20px var(--accent);
+    }
+    @keyframes loadFill {
+      0% { width: 0%; } 50% { width: 75%; } 100% { width: 100%; }
+    }
+
+    /* ============================================================
+       BACKGROUND DECORATIVO
+       ============================================================ */
+    #particles-canvas {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+      opacity: 0.4;
+    }
+    .bg-orb {
+      position: fixed; border-radius: 50%;
+      filter: blur(100px); z-index: 0;
+      pointer-events: none; opacity: 0.35;
+      animation: floatOrb 22s infinite ease-in-out;
+    }
+    .bg-orb-1 {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+      top: -280px; left: -180px;
+    }
+    .bg-orb-2 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--cyan), transparent 70%);
+      bottom: -250px; right: -150px;
+      animation-delay: -7s;
+    }
+    .bg-orb-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, var(--gold), transparent 70%);
+      top: 40%; left: 50%; opacity: 0.12;
+      animation-delay: -14s;
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(50px, -40px) scale(1.08); }
+      66% { transform: translate(-40px, 50px) scale(0.95); }
+    }
+
+    /* ============================================================
+       BANNER PROMOÇÃO SEXTA-FEIRA
+       ============================================================ */
+    .promo-banner {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1100;
+      background: linear-gradient(90deg, #ff6b35, #ff9558, #f5b342, #ff9558, #ff6b35);
+      background-size: 300% 100%;
+      animation: promoShimmer 4s ease infinite;
+      color: #1a0a00;
+      padding: 10px 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(255, 107, 53, 0.5);
+      text-align: center;
+    }
+    .promo-banner.active { display: flex; }
+    @keyframes promoShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .promo-banner-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .promo-banner-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.2px;
+    }
+    .promo-banner-text i {
+      font-size: 1rem;
+      animation: flameFlicker 0.5s infinite alternate;
+    }
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.1) rotate(3deg); }
+    }
+    .promo-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .promo-countdown-label {
+      font-size: 0.72rem;
+      opacity: 0.9;
+      font-weight: 600;
+      color: #1a0a00;
+    }
+
+    body.promo-active { padding-top: 44px; }
+    @media (max-width: 640px) {
+      .promo-banner { font-size: 0.75rem; padding: 8px 12px; gap: 8px; }
+      .promo-banner-text { font-size: 0.72rem; }
+      .promo-countdown { font-size: 0.78rem; padding: 3px 10px; }
+      body.promo-active { padding-top: 68px; }
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar {
+      position: fixed; top: 20px; left: 50%;
+      transform: translateX(-50%);
+      width: 92%; max-width: 1400px;
+      background: rgba(10, 14, 26, 0.75);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-pill);
+      padding: 12px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000;
+      transition: all 0.4s var(--ease);
+      box-shadow: var(--shadow-md);
+    }
+    .navbar.scrolled {
+      top: 12px;
+      background: rgba(5, 7, 13, 0.92);
+      border-color: rgba(124, 92, 255, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(124, 92, 255, 0.15);
+    }
+    body.promo-active .navbar { top: 64px; }
+    body.promo-active .navbar.scrolled { top: 56px; }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.5rem;
+      letter-spacing: -0.5px;
+      display: flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #fff 0%, #cfd9ff 70%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .nav-logo i {
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; font-size: 1.7rem;
+    }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 500; font-size: 0.92rem;
+      transition: color 0.2s; position: relative; padding: 4px 0;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      transition: width 0.3s var(--ease);
+      border-radius: 2px;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      color: #fff; font-weight: 500; font-size: 0.88rem;
+      cursor: pointer; transition: all 0.25s var(--ease);
+      display: inline-flex; align-items: center; gap: 8px;
+      backdrop-filter: blur(6px);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .btn-premium {
+      background: linear-gradient(135deg, var(--accent), #5b4bcf);
+      border: none; padding: 10px 24px;
+      border-radius: var(--radius-pill);
+      color: white; font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; transition: all 0.25s var(--ease);
+      box-shadow: 0 8px 24px rgba(124, 92, 255, 0.4);
+      display: inline-flex; align-items: center; gap: 8px;
+      position: relative; overflow: hidden;
+    }
+    .btn-premium::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 50%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .btn-premium:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(124, 92, 255, 0.6);
+      background: linear-gradient(135deg, #8b6cff, #6c5ce7);
+    }
+    .btn-premium:hover::before { opacity: 1; }
+
+    .menu-toggle {
+      display: none;
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: #fff; font-size: 1.1rem;
+      cursor: pointer; align-items: center; justify-content: center;
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative; z-index: 2;
+      padding: 140px 20px 100px; overflow: hidden;
+    }
+    .hero-content { max-width: 1080px; margin: 0 auto; position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(124, 92, 255, 0.12);
+      border: 1px solid rgba(124, 92, 255, 0.4);
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem; font-weight: 600;
+      color: #d8d2ff; margin-bottom: 28px;
+      backdrop-filter: blur(10px);
+      animation: fadeUp 0.8s var(--ease) both;
+    }
+    .hero-badge i { color: var(--gold); animation: sparkle 2s infinite; }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 700; line-height: 1.02;
+      letter-spacing: -3px; margin-bottom: 24px;
+      animation: fadeUp 0.9s var(--ease) 0.1s both;
+    }
+    .hero-title .grad-1 {
+      background: linear-gradient(135deg, #fff 0%, #cfd9ff 55%, var(--accent-2) 100%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; display: inline-block;
+    }
+    .hero-title .grad-2 {
+      background: linear-gradient(135deg, var(--accent-2) 0%, var(--cyan) 100%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; display: inline-block;
+    }
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 680px; margin: 0 auto 40px;
+      animation: fadeUp 1s var(--ease) 0.2s both;
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex; gap: 16px;
+      justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 1.1s var(--ease) 0.3s both;
+    }
+    .hero-actions .btn-premium,
+    .hero-actions .btn-ghost {
+      padding: 16px 36px; font-size: 1rem; border-radius: var(--radius-pill);
+    }
+
+    .hero-trust {
+      display: flex; gap: 32px;
+      justify-content: center; align-items: center;
+      flex-wrap: wrap; margin-top: 48px;
+      animation: fadeUp 1.2s var(--ease) 0.4s both;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.82rem; font-weight: 500;
+    }
+    .trust-item i { color: var(--success); font-size: 0.9rem; }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       ESTATÍSTICAS
+       ============================================================ */
+    .stats-section {
+      position: relative; z-index: 2;
+      padding: 40px 24px 80px;
+      max-width: 1280px; margin: 0 auto;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .stat-card {
+      background: var(--glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 32px 22px; text-align: center;
+      transition: all 0.4s var(--ease);
+      box-shadow: var(--shadow-md);
+      position: relative; overflow: hidden;
+    }
+    .stat-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .stat-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(124, 92, 255, 0.2);
+    }
+    .stat-card:hover::before { opacity: 1; }
+    .stat-icon {
+      width: 52px; height: 52px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.2), rgba(0, 212, 255, 0.15));
+      border: 1px solid rgba(124, 92, 255, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: var(--accent-2);
+    }
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.6rem; font-weight: 700;
+      background: linear-gradient(135deg, #fff, var(--accent-2));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      line-height: 1.1; letter-spacing: -1px;
+    }
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.88rem; margin-top: 6px; font-weight: 400;
+    }
+
+    /* ============================================================
+       SEÇÕES
+       ============================================================ */
+    section { position: relative; z-index: 2; }
+    .section-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 40px;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.2px;
+      color: var(--accent-2); margin-bottom: 12px;
+    }
+    .section-eyebrow::before {
+      content: ''; width: 20px; height: 2px;
+      background: var(--accent-2); border-radius: 2px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700; letter-spacing: -1px;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff, #b3b9d9 80%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem; margin-top: 8px;
+      max-width: 620px;
+    }
+
+    /* ============================================================
+       EXPLORAR
+       ============================================================ */
+    .explore-section {
+      max-width: 1400px; margin: 0 auto;
+      padding: 40px 24px 100px;
+    }
+    .search-filter-bar {
+      display: flex; gap: 14px;
+      align-items: center; flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .search-wrapper { position: relative; flex: 1; min-width: 260px; }
+    .search-wrapper i {
+      position: absolute; left: 20px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1rem; pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 16px 20px 16px 52px;
+      background: rgba(18, 24, 40, 0.85);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-pill);
+      color: #fff; font-size: 0.95rem; font-weight: 400;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s; outline: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .search-input:focus {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.15);
+      background: rgba(18, 24, 40, 0.98);
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-pill {
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; transition: all 0.25s var(--ease);
+      backdrop-filter: blur(6px);
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Inter', sans-serif;
+    }
+    .filter-pill:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+    .filter-pill.active {
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.3), rgba(0, 212, 255, 0.2));
+      border-color: var(--accent-2);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(124, 92, 255, 0.3);
+    }
+    .filter-pill i { font-size: 0.8rem; }
+
+    /* ============================================================
+       CARDS DE IDEIAS
+       ============================================================ */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+    .idea-card {
+      background: var(--glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      transition: all 0.4s var(--ease);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow-md);
+    }
+    .idea-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan), var(--gold));
+      opacity: 0; transition: opacity 0.35s;
+    }
+    .idea-card::after {
+      content: ''; position: absolute;
+      top: -50%; right: -30%;
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(124, 92, 255, 0.15), transparent 70%);
+      border-radius: 50%; opacity: 0;
+      transition: opacity 0.5s; pointer-events: none;
+    }
+    .idea-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(124, 92, 255, 0.2);
+    }
+    .idea-card:hover::before { opacity: 1; }
+    .idea-card:hover::after { opacity: 1; }
+
+    .card-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; margin-bottom: 14px;
+      position: relative; z-index: 2;
+    }
+    .card-category {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.6px;
+      padding: 6px 12px;
+      background: rgba(124, 92, 255, 0.15);
+      border-radius: var(--radius-pill);
+      color: #cfc9ff;
+      border: 1px solid rgba(124, 92, 255, 0.35);
+    }
+    .card-badge {
+      font-size: 0.68rem; font-weight: 700;
+      padding: 6px 12px; border-radius: var(--radius-pill);
+      text-transform: uppercase; letter-spacing: 0.6px;
+    }
+    .badge-free {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .badge-premium {
+      background: rgba(245, 179, 66, 0.15);
+      color: var(--gold-glow);
+      border: 1px solid rgba(245, 179, 66, 0.4);
+    }
+    .badge-unlocked {
+      background: rgba(0, 212, 255, 0.15);
+      color: var(--cyan-glow);
+      border: 1px solid rgba(0, 212, 255, 0.4);
+    }
+    .badge-promo {
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.25), rgba(245, 179, 66, 0.2));
+      color: var(--fire-glow);
+      border: 1px solid rgba(255, 107, 53, 0.5);
+      animation: pulseBadge 1.5s ease-in-out infinite;
+    }
+    @keyframes pulseBadge {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(255, 107, 53, 0); }
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem; font-weight: 600;
+      line-height: 1.35; margin-bottom: 10px; color: #fff;
+      position: relative; z-index: 2;
+    }
+    .card-description {
+      color: var(--text-secondary);
+      font-size: 0.88rem; line-height: 1.6;
+      margin-bottom: 16px; flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      position: relative; z-index: 2;
+    }
+    .card-meta {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 14px; padding: 12px 0;
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      font-size: 0.78rem; color: var(--text-muted);
+      position: relative; z-index: 2;
+    }
+    .meta-item { display: flex; align-items: center; gap: 5px; }
+    .meta-item i { color: var(--accent-2); font-size: 0.75rem; }
+
+    .card-tags {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 16px;
+      position: relative; z-index: 2;
+    }
+    .tag {
+      font-size: 0.72rem; padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      color: var(--text-secondary);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .tag i { color: var(--accent-2); font-size: 0.65rem; }
+
+    .card-actions {
+      display: flex; gap: 10px; align-items: center;
+      position: relative; z-index: 2;
+    }
+    .btn-view {
+      flex: 1; padding: 11px 18px;
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.15), rgba(0, 212, 255, 0.1));
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      border-radius: 14px;
+      color: #fff; font-weight: 500; font-size: 0.85rem;
+      cursor: pointer; transition: all 0.25s var(--ease);
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; font-family: 'Inter', sans-serif;
+    }
+    .btn-view:hover {
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.3), rgba(0, 212, 255, 0.2));
+      border-color: var(--accent-2);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(124, 92, 255, 0.25);
+    }
+    .btn-fav {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.25s var(--ease);
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .btn-fav:hover {
+      color: #ff4d6d;
+      border-color: rgba(255, 77, 109, 0.5);
+      background: rgba(255, 77, 109, 0.08);
+      transform: scale(1.05);
+    }
+    .btn-fav.active {
+      color: #ff4d6d;
+      border-color: #ff4d6d;
+      background: rgba(255, 77, 109, 0.15);
+    }
+
+    /* ============================================================
+       PLANOS / PREÇOS
+       ============================================================ */
+    .pricing-section {
+      max-width: 1200px; margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 40px;
+    }
+    .pricing-card {
+      background: var(--glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 36px 28px;
+      position: relative;
+      transition: all 0.4s var(--ease);
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow-md);
+    }
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(124, 92, 255, 0.15);
+    }
+    .pricing-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(245, 179, 66, 0.08), rgba(124, 92, 255, 0.06));
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 50px rgba(245, 179, 66, 0.2);
+    }
+    .pricing-card.promo-card {
+      border-color: var(--fire);
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(245, 179, 66, 0.08));
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 50px rgba(255, 107, 53, 0.3);
+    }
+    .pricing-badge {
+      position: absolute; top: -12px; left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--gold), var(--gold-glow));
+      color: #1a1200;
+      font-size: 0.7rem; font-weight: 800;
+      padding: 6px 18px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(245, 179, 66, 0.4);
+      white-space: nowrap;
+    }
+    .pricing-badge.promo {
+      background: linear-gradient(135deg, var(--fire), var(--fire-glow));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 107, 53, 0.6);
+    }
+    .pricing-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 8px; color: #fff;
+    }
+    .pricing-desc {
+      color: var(--text-secondary);
+      font-size: 0.85rem; line-height: 1.5;
+      margin-bottom: 24px; min-height: 48px;
+    }
+    .pricing-price {
+      display: flex; align-items: baseline;
+      gap: 6px; margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .pricing-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.4rem; font-weight: 700;
+      background: linear-gradient(135deg, #fff, var(--accent-2));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      line-height: 1; letter-spacing: -1px;
+    }
+    .pricing-card.featured .pricing-amount {
+      background: linear-gradient(135deg, var(--gold-glow), var(--gold));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .pricing-card.promo-card .pricing-amount {
+      background: linear-gradient(135deg, var(--fire-glow), var(--gold-glow));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .pricing-currency {
+      font-size: 0.9rem; color: var(--text-muted); font-weight: 500;
+    }
+    .pricing-original {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      opacity: 0.6;
+      display: none;
+      margin-left: 6px;
+    }
+    .pricing-card.promo-card .pricing-original { display: inline; }
+    .pricing-period {
+      color: var(--text-muted);
+      font-size: 0.78rem; margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px; font-weight: 600;
+    }
+    .pricing-features {
+      list-style: none;
+      display: flex; flex-direction: column;
+      gap: 10px; margin-bottom: 28px; flex: 1;
+    }
+    .pricing-features li {
+      display: flex; align-items: flex-start; gap: 10px;
+      color: var(--text-secondary);
+      font-size: 0.85rem; line-height: 1.5;
+    }
+    .pricing-features li i {
+      color: var(--success);
+      font-size: 0.8rem;
+      margin-top: 3px; flex-shrink: 0;
+    }
+    .pricing-cta {
+      width: 100%; padding: 14px;
+      border-radius: 14px;
+      font-weight: 600; font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+      font-family: 'Inter', sans-serif;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px;
+    }
+    .pricing-cta-ghost {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: #fff;
+    }
+    .pricing-cta-ghost:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--accent-2);
+    }
+    .pricing-cta-premium {
+      background: linear-gradient(135deg, var(--accent), #5b4bcf);
+      border: none; color: #fff;
+      box-shadow: 0 8px 24px rgba(124, 92, 255, 0.4);
+    }
+    .pricing-cta-premium:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(124, 92, 255, 0.6);
+    }
+    .pricing-cta-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-glow));
+      border: none; color: #1a1200;
+      box-shadow: 0 8px 24px rgba(245, 179, 66, 0.4);
+    }
+    .pricing-cta-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(245, 179, 66, 0.6);
+    }
+    .pricing-cta-fire {
+      background: linear-gradient(135deg, var(--fire), var(--fire-glow));
+      border: none; color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 107, 53, 0.5);
+      animation: fireGlow 2s ease-in-out infinite;
+    }
+    @keyframes fireGlow {
+      0%, 100% { box-shadow: 0 8px 24px rgba(255, 107, 53, 0.5); }
+      50% { box-shadow: 0 12px 40px rgba(255, 107, 53, 0.8), 0 0 0 4px rgba(255, 107, 53, 0.2); }
+    }
+    .pricing-cta-fire:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(255, 107, 53, 0.8);
+    }
+
+    /* ============================================================
+       FAQ
+       ============================================================ */
+    .faq-section {
+      max-width: 900px; margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--glass-border);
+      padding: 20px 0; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .faq-question {
+      display: flex; justify-content: space-between;
+      align-items: center; gap: 16px;
+      font-weight: 600; font-size: 1rem;
+      color: #fff; transition: color 0.2s;
+    }
+    .faq-question:hover { color: var(--accent-2); }
+    .faq-question i {
+      transition: transform 0.3s var(--ease);
+      color: var(--accent-2);
+      font-size: 0.85rem; flex-shrink: 0;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(124, 92, 255, 0.1);
+      border: 1px solid rgba(124, 92, 255, 0.25);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+      background: rgba(124, 92, 255, 0.2);
+    }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s var(--ease);
+      color: var(--text-secondary);
+      font-size: 0.92rem; line-height: 1.7;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 300px; padding-top: 14px;
+    }
+
+    /* ============================================================
+       TESTEMUNHOS
+       ============================================================ */
+    .testimonials-section {
+      max-width: 1280px; margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px; margin-top: 40px;
+    }
+    .testimonial-card {
+      background: var(--glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: all 0.4s var(--ease);
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute; top: -10px; right: 16px;
+      font-family: 'Space Grotesk', serif;
+      font-size: 6rem;
+      color: rgba(124, 92, 255, 0.08);
+      line-height: 1; pointer-events: none;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(124, 92, 255, 0.15);
+    }
+    .testimonial-stars {
+      color: var(--gold);
+      margin-bottom: 14px; font-size: 0.85rem;
+      letter-spacing: 2px;
+    }
+    .testimonial-text {
+      color: var(--text-secondary);
+      font-size: 0.92rem; line-height: 1.7;
+      margin-bottom: 20px; position: relative; z-index: 2;
+    }
+    .testimonial-author {
+      display: flex; align-items: center;
+      gap: 12px; position: relative; z-index: 2;
+    }
+    .testimonial-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(124, 92, 255, 0.4);
+    }
+    .testimonial-name {
+      font-weight: 600; font-size: 0.9rem; color: #fff;
+    }
+    .testimonial-role {
+      color: var(--text-muted); font-size: 0.78rem;
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      position: relative; z-index: 2;
+      border-top: 1px solid var(--glass-border);
+      padding: 60px 24px 32px;
+      max-width: 1400px; margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 40px;
+    }
+    .footer-brand p {
+      color: var(--text-secondary);
+      font-size: 0.88rem; margin: 14px 0 20px;
+      line-height: 1.7; max-width: 340px;
+    }
+    .footer-contact {
+      display: flex; flex-direction: column;
+      gap: 8px; margin-top: 16px;
+    }
+    .footer-contact-item {
+      display: flex; align-items: center;
+      gap: 10px; color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+    .footer-contact-item i { color: var(--accent-2); width: 18px; }
+    .footer-column h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      margin-bottom: 16px; font-weight: 700;
+    }
+    .footer-column a {
+      display: block; color: var(--text-secondary);
+      font-size: 0.88rem; padding: 6px 0;
+      transition: all 0.2s;
+    }
+    .footer-column a:hover {
+      color: #fff; padding-left: 6px;
+    }
+    .footer-bottom {
+      border-top: 1px solid var(--glass-border);
+      padding-top: 24px;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap;
+      gap: 16px; color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-secondary);
+      transition: all 0.25s var(--ease);
+      font-size: 0.9rem;
+    }
+    .footer-social a:hover {
+      color: #fff;
+      border-color: var(--accent-2);
+      background: rgba(124, 92, 255, 0.15);
+      transform: translateY(-3px);
+    }
+
+    /* ============================================================
+       MODAL
+       ============================================================ */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 5000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.35s, visibility 0.35s;
+      padding: 20px;
+    }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal-content {
+      background: var(--bg-secondary);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      max-width: 760px; width: 100%;
+      max-height: 88vh; overflow-y: auto;
+      padding: 40px; position: relative;
+      box-shadow: 0 60px 120px rgba(0, 0, 0, 0.95);
+      transform: scale(0.92) translateY(20px);
+      transition: transform 0.4s var(--ease);
+    }
+    .modal-overlay.active .modal-content {
+      transform: scale(1) translateY(0);
+    }
+    .modal-content::-webkit-scrollbar { width: 6px; }
+    .modal-content::-webkit-scrollbar-thumb {
+      background: rgba(124, 92, 255, 0.4);
+      border-radius: 10px;
+    }
+    .modal-close {
+      position: absolute; top: 18px; right: 18px;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: #fff; font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.25s var(--ease);
+      z-index: 10;
+    }
+    .modal-close:hover {
+      background: rgba(255, 77, 109, 0.2);
+      border-color: rgba(255, 77, 109, 0.6);
+      transform: rotate(90deg);
+    }
+
+    .modal-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.7rem; font-weight: 700;
+      margin-bottom: 12px; line-height: 1.25;
+      letter-spacing: -0.5px; padding-right: 40px;
+    }
+    .modal-description {
+      color: var(--text-secondary);
+      font-size: 0.92rem; line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .modal-info-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin-bottom: 24px;
+    }
+    .modal-info-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .modal-info-item i {
+      font-size: 1.2rem; color: var(--accent-2);
+      width: 26px; flex-shrink: 0;
+    }
+    .modal-info-label {
+      font-size: 0.68rem; color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px; font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .modal-info-value {
+      font-weight: 600; font-size: 0.9rem; color: #fff;
+    }
+    .modal-section { margin-bottom: 22px; }
+    .modal-section h4 {
+      font-size: 0.95rem; font-weight: 600;
+      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+      color: #fff;
+    }
+    .modal-section h4 i { color: var(--accent-2); }
+    .modal-section ul {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .modal-section li {
+      display: flex; align-items: flex-start; gap: 10px;
+      color: var(--text-secondary);
+      font-size: 0.88rem; line-height: 1.55;
+    }
+    .modal-section li i {
+      color: var(--success);
+      font-size: 0.75rem; margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .tools-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tool-tag {
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.18), rgba(0, 212, 255, 0.1));
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      color: #d8d2ff;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-weight: 500;
+    }
+    .tool-tag i { color: var(--accent-2); font-size: 0.72rem; }
+
+    .modal-cta {
+      display: flex; gap: 12px;
+      justify-content: flex-end;
+      margin-top: 28px; padding-top: 20px;
+      border-top: 1px solid var(--glass-border);
+      flex-wrap: wrap;
+    }
+    .modal-cta .btn-premium,
+    .modal-cta .btn-ghost {
+      padding: 12px 28px; font-size: 0.9rem;
+    }
+
+    /* ============================================================
+       PREMIUM LOCKED BOX
+       ============================================================ */
+    .premium-lock-box {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(245, 179, 66, 0.1), rgba(124, 92, 255, 0.08));
+      border: 1px solid rgba(245, 179, 66, 0.3);
+      padding: 36px 28px;
+      text-align: center;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .premium-lock-box.promo-mode {
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.15), rgba(245, 179, 66, 0.1));
+      border-color: rgba(255, 107, 53, 0.4);
+    }
+    .premium-lock-box::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .premium-lock-box.promo-mode::before {
+      background: linear-gradient(90deg, transparent, var(--fire), transparent);
+    }
+    .premium-lock-box i.lock-icon {
+      font-size: 2.5rem;
+      color: var(--gold);
+      filter: drop-shadow(0 0 20px rgba(245, 179, 66, 0.5));
+      margin-bottom: 14px; display: block;
+    }
+    .premium-lock-box.promo-mode i.lock-icon {
+      color: var(--fire);
+      filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.6));
+    }
+    .premium-lock-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem; font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .premium-lock-box p {
+      color: var(--text-secondary);
+      max-width: 440px; margin: 0 auto 22px;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    .premium-lock-box .btn-premium {
+      padding: 14px 34px; font-size: 0.95rem; margin: 0 auto;
+    }
+    .premium-lock-box .btn-fire {
+      background: linear-gradient(135deg, var(--fire), var(--fire-glow));
+      border: none; padding: 14px 34px;
+      border-radius: var(--radius-pill);
+      color: #fff; font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; transition: all 0.25s var(--ease);
+      box-shadow: 0 8px 24px rgba(255, 107, 53, 0.5);
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Inter', sans-serif;
+      animation: fireGlow 2s ease-in-out infinite;
+    }
+    .premium-lock-box .btn-fire:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(255, 107, 53, 0.8);
+    }
+
+    /* ============================================================
+       PAGAMENTO PREMIUM
+       ============================================================ */
+    .payment-modal { max-width: 820px; }
+
+    .payment-price-box {
+      display: flex; align-items: center;
+      justify-content: center; gap: 20px;
+      background: linear-gradient(135deg, rgba(245, 179, 66, 0.1), rgba(124, 92, 255, 0.1));
+      border: 1px solid rgba(245, 179, 66, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 24px; margin-bottom: 24px;
+      text-align: center; flex-wrap: wrap;
+    }
+    .payment-price-box.promo {
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.15), rgba(245, 179, 66, 0.1));
+      border-color: rgba(255, 107, 53, 0.45);
+    }
+    .payment-price-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.6rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--gold-glow), var(--gold));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      line-height: 1; letter-spacing: -1px;
+    }
+    .payment-price-box.promo .payment-price-amount {
+      background: linear-gradient(135deg, var(--fire-glow), var(--gold-glow));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .payment-price-label {
+      color: var(--text-secondary);
+      font-size: 0.9rem; text-align: left;
+    }
+    .payment-price-label strong {
+      display: block; color: #fff;
+      font-size: 1rem; margin-bottom: 2px;
+    }
+    .payment-promo-tag {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      background: rgba(255, 107, 53, 0.2);
+      border: 1px solid rgba(255, 107, 53, 0.5);
+      border-radius: 8px;
+      font-size: 0.72rem;
+      color: var(--fire-glow);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .payment-methods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px; margin-bottom: 24px;
+    }
+    .payment-method {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+      text-align: center; position: relative;
+      overflow: hidden;
+    }
+    .payment-method:hover {
+      border-color: rgba(124, 92, 255, 0.5);
+      background: rgba(124, 92, 255, 0.08);
+      transform: translateY(-3px);
+    }
+    .payment-method.active {
+      border-color: var(--accent-2);
+      background: rgba(124, 92, 255, 0.15);
+      box-shadow: 0 0 25px rgba(124, 92, 255, 0.3);
+    }
+    .payment-method.active::after {
+      content: '\f058';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      top: 8px; right: 10px;
+      color: var(--accent-2);
+      font-size: 0.95rem;
+    }
+    .payment-method-icon {
+      width: 48px; height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: #fff;
+    }
+    .pm-kofi .payment-method-icon {
+      background: linear-gradient(135deg, #ff5e5b, #ff8c42);
+    }
+    .pm-express .payment-method-icon {
+      background: linear-gradient(135deg, #10b981, #00b4d8);
+    }
+    .pm-bank .payment-method-icon {
+      background: linear-gradient(135deg, #7c5cff, #a78bfa);
+    }
+    .payment-method-name {
+      font-weight: 600; font-size: 0.9rem;
+      margin-bottom: 3px;
+    }
+    .payment-method-desc {
+      color: var(--text-muted); font-size: 0.75rem;
+    }
+
+    .payment-details-box {
+      background: rgba(18, 24, 40, 0.6);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 22px; margin-bottom: 22px;
+      display: none;
+    }
+    .payment-details-box.active { display: block; }
+    .payment-details-box h4 {
+      font-size: 0.95rem; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+      color: #fff;
+    }
+    .payment-details-box h4 i { color: var(--accent-2); }
+
+    .bank-detail-row {
+      display: flex; justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .bank-detail-row .label {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px; font-weight: 600;
+    }
+    .bank-detail-row .value {
+      font-weight: 600; font-size: 0.92rem;
+      color: #fff; word-break: break-word;
+    }
+    .copy-btn {
+      background: rgba(124, 92, 255, 0.15);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      color: var(--accent-2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer; font-size: 0.75rem;
+      transition: all 0.2s var(--ease);
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: 'Inter', sans-serif; font-weight: 500;
+    }
+    .copy-btn:hover {
+      background: rgba(124, 92, 255, 0.3);
+      transform: translateY(-1px);
+    }
+    .copy-btn.copied {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: var(--success);
+    }
+
+    .payment-message-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(0, 212, 255, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 20px; margin-bottom: 20px;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .payment-message-box i {
+      color: var(--success);
+      font-size: 1.4rem; flex-shrink: 0; margin-top: 2px;
+    }
+    .payment-message-box .message-content {
+      color: var(--text-secondary);
+      font-size: 0.88rem; line-height: 1.65;
+    }
+    .payment-message-box .message-content strong {
+      color: #fff; display: block;
+      margin-bottom: 4px; font-size: 0.95rem;
+    }
+    .payment-message-box .phone-number {
+      display: inline-block; margin-top: 6px;
+      padding: 4px 12px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 8px;
+      font-family: 'Space Grotesk', monospace;
+      font-weight: 700;
+      color: #6ee7b7; font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .whatsapp-btn {
+      width: 100%; padding: 16px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      border: none;
+      border-radius: var(--radius-md);
+      color: #fff; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; transition: all 0.3s var(--ease);
+      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35);
+      font-family: 'Inter', sans-serif;
+      margin-bottom: 12px;
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(37, 211, 102, 0.55);
+      background: linear-gradient(135deg, #2ee676, #15a897);
+    }
+    .whatsapp-btn i { font-size: 1.2rem; }
+
+    /* ============================================================
+       ANIMAÇÕES
+       ============================================================ */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVO
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 500px; margin-left: auto; margin-right: auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .nav-links { display: none; }
+      .menu-toggle { display: flex; }
+    }
+    @media (max-width: 768px) {
+      .navbar { width: 94%; padding: 10px 18px; }
+      .hero { padding: 120px 16px 60px; }
+      .hero-title { letter-spacing: -1px; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+      .modal-content { padding: 28px 22px; }
+      .modal-info-grid { grid-template-columns: 1fr; }
+      .payment-methods { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions .btn-premium,
+      .hero-actions .btn-ghost { width: 100%; justify-content: center; }
+      .pricing-amount { font-size: 2rem; }
+      .payment-price-amount { font-size: 2rem; }
+      .modal-title { font-size: 1.4rem; }
+    }
+
+    /* ============================================================
+       SCROLLBAR
+       ============================================================ */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(124, 92, 255, 0.5);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* ============================================================
+       MENU MOBILE
+       ============================================================ */
+    .mobile-menu {
+      position: fixed; top: 0; right: 0;
+      width: 280px; height: 100vh;
+      background: rgba(10, 14, 26, 0.98);
+      backdrop-filter: blur(24px);
+      border-left: 1px solid var(--glass-border);
+      z-index: 1500;
+      padding: 80px 24px 24px;
+      transform: translateX(100%);
+      transition: transform 0.4s var(--ease);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu-close {
+      position: absolute; top: 20px; right: 20px;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .mobile-menu a {
+      padding: 14px 16px;
+      border-radius: 12px;
+      color: var(--text-secondary);
+      font-weight: 500; font-size: 0.95rem;
+      transition: all 0.25s;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .mobile-menu a:hover,
+    .mobile-menu a.active {
+      background: rgba(124, 92, 255, 0.15);
+      color: #fff;
+    }
+    .mobile-menu a i { color: var(--accent-2); width: 20px; }
+    .mobile-menu-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1499;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.35s, visibility 0.35s;
+    }
+    .mobile-menu-backdrop.open {
+      opacity: 1; visibility: visible;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       LOADER
+       ============================================================ -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">ISAAC MONEY</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <!-- ============================================================
+       CURSOR PERSONALIZADO
+       ============================================================ -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ============================================================
+       BANNER PROMOÇÃO SEXTA-FEIRA
+       ============================================================ -->
+  <div class="promo-banner" id="promoBanner">
+    <div class="promo-banner-content">
+      <div class="promo-banner-text">
+        <i class="fas fa-fire"></i>
+        <span>Promoção de Sexta-feira! Hoje todos os planos estão por apenas <strong>500 Kz</strong>. Aproveite antes que a promoção termine!</span>
+      </div>
+      <div class="promo-countdown" id="promoCountdown">
+        <span class="promo-countdown-label">Termina em</span>
+        <span id="promoTime">00:00:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BACKGROUND
+       ============================================================ -->
+  <canvas id="particles-canvas"></canvas>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">
+      <i class="fas fa-gem"></i> Isaac Money
+    </a>
+    <div class="nav-links">
+      <a href="#explore">Explorar</a>
+      <a href="#plans">Planos</a>
+      <a href="#faq">FAQ</a>
+      <a href="#testimonials">Depoimentos</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" id="dashboardBtn">
+        <i class="fas fa-chart-pie"></i> Dashboard
+      </button>
+      <button class="btn-premium" id="premiumBtn">
+        <i class="fas fa-crown"></i> Premium
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       MOBILE MENU
+       ============================================================ -->
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileMenuClose">
+      <i class="fas fa-times"></i>
+    </button>
+    <a href="#explore"><i class="fas fa-compass"></i> Explorar Ideias</a>
+    <a href="#plans"><i class="fas fa-tags"></i> Planos</a>
+    <a href="#faq"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="#testimonials"><i class="fas fa-quote-left"></i> Depoimentos</a>
+    <a href="#" id="mobileDashboardBtn"><i class="fas fa-chart-pie"></i> Dashboard</a>
+    <a href="#" id="mobilePremiumBtn"><i class="fas fa-crown"></i> Premium</a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-bolt"></i> Plataforma Premium de Ideias de Negócio
+      </div>
+      <h1 class="hero-title">
+        <span class="grad-1">Transforme ideias em</span><br>
+        <span class="grad-2">negócios milionários</span>
+      </h1>
+      <p class="hero-subtitle">
+        Acesso exclusivo às melhores ideias de negócio, curadas para empreendedores ambiciosos.
+        Ferramentas de IA, investimento inicial, roadmap completo e estratégias de marketing — tudo num só lugar.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-premium" id="exploreNowBtn">
+          <i class="fas fa-rocket"></i> Explorar Ideias
+        </button>
+        <button class="btn-ghost" id="watchDemoBtn">
+          <i class="fas fa-play"></i> Ver Como Funciona
+        </button>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><i class="fas fa-shield-alt"></i> Pagamento Seguro</div>
+        <div class="trust-item"><i class="fas fa-lock"></i> Dados Protegidos</div>
+        <div class="trust-item"><i class="fas fa-bolt"></i> Acesso Imediato</div>
+        <div class="trust-item"><i class="fas fa-star"></i> 4.9/5 Avaliação</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ESTATÍSTICAS
+       ============================================================ -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-icon"><i class="fas fa-lightbulb"></i></div>
+        <div class="stat-number" data-target="247">0</div>
+        <div class="stat-label">Ideias Validadas</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-number" data-target="89">0</div>
+        <div class="stat-label">Empreendedores Ativos</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-icon"><i class="fas fa-coins"></i></div>
+        <div class="stat-number" data-target="1250000" data-format="currency">0</div>
+        <div class="stat-label">Receita Gerada (Kz)</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-icon"><i class="fas fa-smile"></i></div>
+        <div class="stat-number" data-target="98" data-suffix="%">0</div>
+        <div class="stat-label">Taxa de Satisfação</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EXPLORAR IDEIAS
+       ============================================================ -->
+  <section class="explore-section" id="explore">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Biblioteca de Ideias</div>
+        <h2 class="section-title">Explorar Ideias</h2>
+        <p class="section-subtitle">Descubra a próxima grande oportunidade para o seu negócio</p>
+      </div>
+    </div>
+
+    <div class="search-filter-bar reveal">
+      <div class="search-wrapper">
+        <i class="fas fa-search"></i>
+        <input type="text" class="search-input" id="searchInput" placeholder="Pesquisar ideias, categorias, ferramentas...">
+      </div>
+      <div class="filter-pills" id="filterPills">
+        <button class="filter-pill active" data-filter="all"><i class="fas fa-layer-group"></i> Todas</button>
+        <button class="filter-pill" data-filter="free"><i class="fas fa-gift"></i> Gratuitas</button>
+        <button class="filter-pill" data-filter="premium"><i class="fas fa-crown"></i> Premium</button>
+        <button class="filter-pill" data-filter="tech"><i class="fas fa-microchip"></i> Tecnologia</button>
+        <button class="filter-pill" data-filter="commerce"><i class="fas fa-store"></i> Comércio</button>
+        <button class="filter-pill" data-filter="services"><i class="fas fa-concierge-bell"></i> Serviços</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <!-- ============================================================
+       PLANOS
+       ============================================================ -->
+  <section class="pricing-section" id="plans">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Planos e Preços</div>
+        <h2 class="section-title">Escolha o Seu Plano</h2>
+        <p class="section-subtitle">Acesso flexível às melhores ideias de negócio. Sem mensalidades escondidas.</p>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card reveal" id="planFree">
+        <div class="pricing-name">Gratuito</div>
+        <div class="pricing-desc">Comece a explorar a plataforma sem custos.</div>
+        <div class="pricing-price">
+          <div class="pricing-amount">0</div>
+          <div class="pricing-currency">Kz</div>
+        </div>
+        <div class="pricing-period">Para sempre</div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> Acesso a ideias gratuitas</li>
+          <li><i class="fas fa-check"></i> Pesquisa e filtros</li>
+          <li><i class="fas fa-check"></i> Sistema de favoritos</li>
+          <li><i class="fas fa-check"></i> Dashboard básico</li>
+          <li><i class="fas fa-check"></i> Pré-visualização de ideias Premium</li>
+        </ul>
+        <button class="pricing-cta pricing-cta-ghost" onclick="document.getElementById('explore').scrollIntoView({behavior:'smooth'})">
+          <i class="fas fa-rocket"></i> Começar Grátis
+        </button>
+      </div>
+
+      <div class="pricing-card featured reveal" id="planPremium">
+        <div class="pricing-badge" id="premiumBadge">
+          <i class="fas fa-crown"></i> Mais Popular
+        </div>
+        <div class="pricing-name">Premium</div>
+        <div class="pricing-desc">Desbloqueie uma ideia Premium completa.</div>
+        <div class="pricing-price">
+          <div class="pricing-amount" id="premiumPriceAmount">5.000</div>
+          <div class="pricing-currency">Kz</div>
+          <span class="pricing-original" id="premiumOriginalPrice">5.000</span>
+        </div>
+        <div class="pricing-period" id="premiumPeriod">Por ideia</div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> Acesso vitalício à ideia</li>
+          <li><i class="fas fa-check"></i> Roadmap detalhado</li>
+          <li><i class="fas fa-check"></i> Análise de mercado aprofundada</li>
+          <li><i class="fas fa-check"></i> Ferramentas de IA recomendadas</li>
+          <li><i class="fas fa-check"></i> Estratégias de marketing completas</li>
+          <li><i class="fas fa-check"></i> Suporte prioritário</li>
+        </ul>
+        <button class="pricing-cta pricing-cta-gold" id="pricingPremiumBtn">
+          <i class="fas fa-crown"></i> <span id="premiumBtnText">Comprar Premium</span>
+        </button>
+      </div>
+
+      <div class="pricing-card reveal" id="planEnterprise">
+        <div class="pricing-name">Empresarial</div>
+        <div class="pricing-desc">Para equipas e consultores que precisam de acesso total.</div>
+        <div class="pricing-price">
+          <div class="pricing-amount">Sob</div>
+          <div class="pricing-currency">consulta</div>
+        </div>
+        <div class="pricing-period">Personalizado</div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> Acesso a todas as ideias Premium</li>
+          <li><i class="fas fa-check"></i> Múltiplos utilizadores</li>
+          <li><i class="fas fa-check"></i> Licença comercial</li>
+          <li><i class="fas fa-check"></i> Suporte dedicado</li>
+          <li><i class="fas fa-check"></i> Formação personalizada</li>
+        </ul>
+        <button class="pricing-cta pricing-cta-ghost" id="pricingEnterpriseBtn">
+          <i class="fas fa-envelope"></i> Contactar Vendas
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ
+       ============================================================ -->
+  <section class="faq-section" id="faq">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Perguntas Frequentes</div>
+        <h2 class="section-title">Dúvidas? Nós Respondemos</h2>
+        <p class="section-subtitle">Tudo o que precisa de saber sobre a plataforma</p>
+      </div>
+    </div>
+    <div id="faqContainer"></div>
+  </section>
+
+  <!-- ============================================================
+       TESTEMUNHOS
+       ============================================================ -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Depoimentos</div>
+        <h2 class="section-title">O Que Dizem os Empreendedores</h2>
+        <p class="section-subtitle">Histórias reais de quem já transformou ideias em negócios</p>
+      </div>
+    </div>
+    <div class="testimonials-grid" id="testimonialsGrid"></div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="font-size:1.35rem;">
+          <i class="fas fa-gem"></i> Isaac Money
+        </a>
+        <p>A plataforma definitiva para transformar ideias em negócios de sucesso. Qualidade, inovação e resultados garantidos.</p>
+        <div class="footer-contact">
+          <div class="footer-contact-item">
+            <i class="fab fa-whatsapp"></i>
+            <span>+244 944 576 635</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>contacto@isaacmoney.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Luanda, Angola</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>Plataforma</h4>
+        <a href="#explore">Explorar Ideias</a>
+        <a href="#plans">Planos</a>
+        <a href="#faq">FAQ</a>
+        <a href="#testimonials">Depoimentos</a>
+      </div>
+      <div class="footer-column">
+        <h4>Recursos</h4>
+        <a href="#">Ferramentas de IA</a>
+        <a href="#">Dashboard</a>
+        <a href="#">Favoritos</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <a href="#">Termos de Uso</a>
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Cookies</a>
+        <a href="#">Contacto</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Isaac Money. Todos os direitos reservados.</span>
+      <div class="footer-social">
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content" id="modalContent">
+      <button class="modal-close" id="modalClose" aria-label="Fechar modal">
+        <i class="fas fa-times"></i>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       CONFIGURAÇÃO
+       ============================================================ */
+    const KO_FI_URL = "https://ko-fi.com/esperancaadventista";
+    const WHATSAPP_NUMBER = "24494576635";
+    const WHATSAPP_DISPLAY = "+244 944 576 635";
+    const WHATSAPP_MESSAGE = "Olá! Acabei de efetuar o pagamento de uma ideia Premium no Isaac Money. Vou enviar o comprovativo nesta conversa para desbloquear a minha compra.";
+    const EXPRESS_NUMBER = "944 576 635";
+    const BANK_NAME = "BAI";
+    const BANK_HOLDER = "Isaac Bongue Ulundu";
+    const BANK_IBAN = "AO06041700000094457663528";
+
+    const PREMIUM_PRICE_NORMAL = 5000;
+    const PREMIUM_PRICE_PROMO = 500;
+
+    /* ============================================================
+       SISTEMA DE PROMOÇÃO DE SEXTA-FEIRA
+       ============================================================ */
+    function isFridayPromoActive() {
+      const now = new Date();
+      return now.getDay() === 5; // 5 = sexta-feira
+    }
+
+    function getCurrentPremiumPrice() {
+      return isFridayPromoActive() ? PREMIUM_PRICE_PROMO : PREMIUM_PRICE_NORMAL;
+    }
+
+    function formatPrice(price) {
+      return new Intl.NumberFormat("pt-PT").format(price);
+    }
+
+    function updatePromoCountdown() {
+      if (!isFridayPromoActive()) return;
+      const now = new Date();
+      // Fim do dia (23:59:59)
+      const endOfDay = new Date(now);
+      endOfDay.setHours(23, 59, 59, 999);
+      const diff = endOfDay - now;
+      if (diff <= 0) {
+        // Mudou de dia, reavaliar
+        checkPromoStatus();
+        return;
+      }
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      const timeEl = document.getElementById("promoTime");
+      if (timeEl) {
+        timeEl.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      }
+    }
+
+    function checkPromoStatus() {
+      const banner = document.getElementById("promoBanner");
+      const isPromo = isFridayPromoActive();
+
+      if (isPromo) {
+        banner.classList.add("active");
+        document.body.classList.add("promo-active");
+      } else {
+        banner.classList.remove("active");
+        document.body.classList.remove("promo-active");
+      }
+
+      // Atualizar UI de preços
+      updatePricingUI();
+
+      // Atualizar cards (se existirem)
+      if (document.getElementById("cardsGrid").children.length > 0) {
+        renderCards();
+      }
+    }
+
+    function updatePricingUI() {
+      const isPromo = isFridayPromoActive();
+      const premiumCard = document.getElementById("planPremium");
+      const premiumBadge = document.getElementById("premiumBadge");
+      const premiumPriceAmount = document.getElementById("premiumPriceAmount");
+      const premiumOriginalPrice = document.getElementById("premiumOriginalPrice");
+      const premiumPeriod = document.getElementById("premiumPeriod");
+      const premiumBtn = document.getElementById("pricingPremiumBtn");
+      const premiumBtnText = document.getElementById("premiumBtnText");
+
+      if (isPromo) {
+        premiumCard.classList.add("promo-card");
+        premiumBadge.classList.add("promo");
+        premiumBadge.innerHTML = '<i class="fas fa-fire"></i> PROMO SEXTA-FEIRA';
+        premiumPriceAmount.textContent = formatPrice(PREMIUM_PRICE_PROMO);
+        premiumOriginalPrice.textContent = formatPrice(PREMIUM_PRICE_NORMAL);
+        premiumPeriod.textContent = "Por ideia — apenas hoje!";
+        premiumBtn.classList.remove("pricing-cta-gold");
+        premiumBtn.classList.add("pricing-cta-fire");
+        premiumBtnText.textContent = "Aproveitar Promoção";
+      } else {
+        premiumCard.classList.remove("promo-card");
+        premiumBadge.classList.remove("promo");
+        premiumBadge.innerHTML = '<i class="fas fa-crown"></i> Mais Popular';
+        premiumPriceAmount.textContent = formatPrice(PREMIUM_PRICE_NORMAL);
+        premiumPeriod.textContent = "Por ideia";
+        premiumBtn.classList.remove("pricing-cta-fire");
+        premiumBtn.classList.add("pricing-cta-gold");
+        premiumBtnText.textContent = "Comprar Premium";
+      }
+    }
+
+    // Iniciar sistema de promoção
+    function initPromoSystem() {
+      checkPromoStatus();
+      updatePromoCountdown();
+      setInterval(updatePromoCountdown, 1000);
+      // Verificar a cada minuto se mudou de dia
+      setInterval(checkPromoStatus, 60000);
+    }
+
+    /* ============================================================
+       BASE DE DADOS DE IDEIAS
+       ============================================================ */
+    const IDEAS = [
+      { id: 1, title: "Loja de Cosméticos Naturais Personalizados", category: "Comércio", categoryKey: "commerce", price: "free", investment: "850.000 Kz", difficulty: "Média", timeToStart: "2-3 semanas", description: "Crie uma linha de cosméticos naturais feitos à mão, personalizados com base no tipo de pele do cliente. Inclui análise de pele por IA e recomendações de ingredientes.", benefits: ["Margem de lucro elevada (60-80%)", "Baixo custo de entrada", "Tendência crescente de consumo consciente", "Possibilidade de venda online e presencial"], tools: ["ChatGPT", "Midjourney", "Canva AI", "Notion AI"], icon: "fa-leaf" },
+      { id: 2, title: "Agência de Automação com IA para Pequenos Negócios", category: "Tecnologia", categoryKey: "tech", price: "premium", investment: "1.200.000 Kz", difficulty: "Alta", timeToStart: "4-6 semanas", description: "Ajude pequenos negócios a automatizar atendimento ao cliente, gestão de redes sociais e processos internos usando ferramentas de IA. Modelo de assinatura mensal.", benefits: ["Receita recorrente previsível", "Alta demanda no mercado atual", "Escalabilidade rápida", "Pouca concorrência local"], tools: ["ChatGPT", "Make", "Zapier", "Notion AI", "Bardeen"], icon: "fa-robot" },
+      { id: 3, title: "Serviço de Delivery de Refeições Saudáveis por Assinatura", category: "Serviços", categoryKey: "services", price: "free", investment: "950.000 Kz", difficulty: "Média", timeToStart: "3-4 semanas", description: "Ofereça planos de refeições saudáveis entregues semanalmente, com menu personalizado por nutricionista e IA. Foco em profissionais ocupados.", benefits: ["Modelo de assinatura garante receita recorrente", "Crescente procura por alimentação saudável", "Fidelização de clientes", "Possibilidade de parcerias com ginásios"], tools: ["ChatGPT", "DALL-E", "Notion AI"], icon: "fa-utensils" },
+      { id: 4, title: "Plataforma de Cursos Rápidos com IA", category: "Tecnologia", categoryKey: "tech", price: "premium", investment: "1.500.000 Kz", difficulty: "Alta", timeToStart: "6-8 semanas", description: "Crie uma plataforma de micro-cursos gerados com auxílio de IA, focados em habilidades procuradas no mercado. Conteúdo dinâmico e adaptativo.", benefits: ["Baixo custo de produção de conteúdo", "Escalabilidade global", "Receita passiva", "Mercado em expansão"], tools: ["ChatGPT", "Midjourney", "Synthesia", "Canva AI"], icon: "fa-graduation-cap" },
+      { id: 5, title: "Consultoria Financeira Pessoal com IA", category: "Serviços", categoryKey: "services", price: "free", investment: "600.000 Kz", difficulty: "Baixa", timeToStart: "1-2 semanas", description: "Ofereça consultoria financeira personalizada usando ferramentas de IA para analisar gastos, criar planos de poupança e investimento. Atendimento online.", benefits: ["Investimento inicial muito baixo", "Alta procura por educação financeira", "Pode ser operado remotamente", "Margens elevadas"], tools: ["ChatGPT", "Copilot", "Notion AI"], icon: "fa-chart-line" },
+      { id: 6, title: "Marketplace de Artesanato Local com Curadoria IA", category: "Comércio", categoryKey: "commerce", price: "premium", investment: "2.000.000 Kz", difficulty: "Alta", timeToStart: "8-10 semanas", description: "Plataforma que conecta artesãos locais a compradores, com curadoria de produtos assistida por IA e experiência de compra premium.", benefits: ["Valorização da cultura local", "Modelo de marketplace escalável", "Diferenciação pela curadoria inteligente", "Potencial de exportação"], tools: ["ChatGPT", "Midjourney", "Claude", "Canva AI"], icon: "fa-palette" },
+      { id: 7, title: "Serviço de Limpeza Residencial com Agendamento IA", category: "Serviços", categoryKey: "services", price: "free", investment: "500.000 Kz", difficulty: "Baixa", timeToStart: "1-2 semanas", description: "Serviço de limpeza residencial com sistema de agendamento inteligente, onde os clientes escolhem planos e a IA otimiza rotas e alocações.", benefits: ["Baixo investimento inicial", "Demanda constante", "Possibilidade de começar sozinho", "Fácil escalabilidade"], tools: ["ChatGPT", "Notion AI"], icon: "fa-broom" },
+      { id: 8, title: "App de Gestão de Finanças para Microempreendedores", category: "Tecnologia", categoryKey: "tech", price: "premium", investment: "1.800.000 Kz", difficulty: "Alta", timeToStart: "10-12 semanas", description: "Aplicativo mobile que ajuda microempreendedores a gerir finanças, com insights gerados por IA e previsões de fluxo de caixa.", benefits: ["Público-alvo vasto", "Receita recorrente via assinatura", "Dados valiosos para futuras expansões", "Potencial de integração com bancos"], tools: ["ChatGPT", "Copilot", "Figma AI", "Firebase"], icon: "fa-mobile-alt" },
+      { id: 9, title: "Loja de Plantas Artificiais Decorativas Premium", category: "Comércio", categoryKey: "commerce", price: "free", investment: "700.000 Kz", difficulty: "Baixa", timeToStart: "2-3 semanas", description: "Venda de plantas artificiais de alta qualidade para decoração de interiores, com curadoria de estilos e inspiração por IA.", benefits: ["Produto de baixa manutenção", "Margem atrativa", "Tendência de decoração biofílica", "Venda online facilitada"], tools: ["Midjourney", "ChatGPT", "Canva AI"], icon: "fa-seedling" },
+      { id: 10, title: "Agência de Marketing Digital Especializada em IA", category: "Serviços", categoryKey: "services", price: "premium", investment: "1.100.000 Kz", difficulty: "Média", timeToStart: "4-5 semanas", description: "Agência que utiliza ferramentas de IA para criar campanhas de marketing hiper-personalizadas, com foco em pequenas e médias empresas.", benefits: ["Diferencial competitivo forte", "Alta demanda por serviços digitais", "Possibilidade de atender clientes globalmente", "Margens elevadas"], tools: ["ChatGPT", "Midjourney", "Canva AI", "Copy.ai", "Notion AI"], icon: "fa-bullhorn" },
+      { id: 11, title: "Serviço de Organização de Eventos Corporativos com IA", category: "Serviços", categoryKey: "services", price: "free", investment: "800.000 Kz", difficulty: "Média", timeToStart: "3-4 semanas", description: "Organização de eventos corporativos de pequeno e médio porte, utilizando IA para planeamento, orçamento e gestão de fornecedores.", benefits: ["Mercado corporativo com bom poder de compra", "Possibilidade de parcerias recorrentes", "Diferenciação pelo uso de tecnologia", "Boa margem por evento"], tools: ["ChatGPT", "Notion AI", "Canva AI"], icon: "fa-calendar-alt" },
+      { id: 12, title: "Plataforma de Micro-freelancers para Tarefas Rápidas", category: "Tecnologia", categoryKey: "tech", price: "premium", investment: "2.200.000 Kz", difficulty: "Alta", timeToStart: "10-12 semanas", description: "Marketplace que conecta pessoas a freelancers para tarefas rápidas (design, redação, tradução), com matching inteligente por IA.", benefits: ["Modelo de negócio escalável", "Receita por comissão", "Tendência de trabalho remoto", "Potencial de expansão regional"], tools: ["ChatGPT", "Claude", "Figma AI"], icon: "fa-bolt" }
+    ];
+
+    const TESTIMONIALS = [
+      { name: "Ana Silva", role: "Empreendedora Digital", text: "A Isaac Money mudou completamente a minha forma de ver negócios. Em duas semanas lancei a minha loja de cosméticos e já estou a faturar.", avatar: "AS" },
+      { name: "Carlos Mendes", role: "Consultor Financeiro", text: "As ideias são extremamente bem curadas. O detalhe das ferramentas de IA recomendadas poupa-me horas de pesquisa.", avatar: "CM" },
+      { name: "Marta Fernandes", role: "Gestora de Projetos", text: "Plataforma incrível! O design é de outro mundo e o conteúdo é ainda melhor. Recomendo a qualquer pessoa que queira empreender.", avatar: "MF" }
+    ];
+
+    const FAQS = [
+      { q: "O que é a Isaac Money?", a: "A Isaac Money é uma plataforma premium que reúne as melhores ideias de negócio, com informação detalhada sobre investimento, dificuldade, ferramentas de IA recomendadas e muito mais. O objetivo é ajudar empreendedores a lançar negócios de sucesso com confiança." },
+      { q: "As ideias gratuitas são de boa qualidade?", a: "Sim! Todas as ideias na plataforma passam por um rigoroso processo de curadoria. As ideias gratuitas são igualmente validadas e completas, apenas não incluem alguns extras exclusivos das ideias Premium." },
+      { q: "O que recebo ao adquirir uma ideia Premium?", a: "As ideias Premium incluem informação detalhada adicional: roadmap completo, análise de mercado aprofundada, lista de fornecedores recomendados e acesso a ferramentas de IA avançadas. O valor normal é de 5.000 Kz — mas todas as sextas-feiras há uma promoção especial de apenas 500 Kz!" },
+      { q: "Quais são os métodos de pagamento disponíveis?", a: "Disponibilizamos três métodos: Ko-fi (pagamento online internacional), Express (pagamento móvel local) e Transferência Bancária (BAI). Todos os métodos são seguros e o desbloqueio é feito após confirmação do comprovativo via WhatsApp." },
+      { q: "Como funciona o processo de desbloqueio Premium?", a: "1) Escolha o método de pagamento e efetue o pagamento. 2) Clique em 'Enviar Comprovativo no WhatsApp'. 3) Será redirecionado para o WhatsApp do administrador com uma mensagem pré-preenchida. 4) Envie o comprovativo nessa conversa. 5) Após confirmação, a ideia é desbloqueada." },
+      { q: "O que é a Promoção de Sexta-feira?", a: "Todas as sextas-feiras, todas as ideias Premium passam a custar apenas 500 Kz em vez dos 5.000 Kz normais. A promoção é automática, dura o dia inteiro e volta ao normal à meia-noite. Aproveite!" },
+      { q: "Como funciona o sistema de favoritos?", a: "Pode guardar as suas ideias favoritas clicando no ícone de coração em cada card. Os favoritos ficam guardados no seu navegador e podem ser acedidos a qualquer momento." }
+    ];
+
+    /* ============================================================
+       ESTADO GLOBAL
+       ============================================================ */
+    let currentFilter = "all";
+    let searchQuery = "";
+    let favorites = JSON.parse(localStorage.getItem("isaac_money_favorites") || "[]");
+    let unlockedIdeas = JSON.parse(localStorage.getItem("isaac_money_unlocked") || "[]");
+    let selectedPaymentMethod = "kofi";
+    let currentIdeaId = null;
+
+    /* ============================================================
+       FUNÇÕES UTILITÁRIAS
+       ============================================================ */
+    function formatNumber(num, format) {
+      if (format === "currency") {
+        return new Intl.NumberFormat("pt-AO", {
+          style: "currency", currency: "AOA", maximumFractionDigits: 0
+        }).format(num);
+      }
+      return new Intl.NumberFormat("pt-PT").format(num);
+    }
+
+    function animateNumber(element, target, format, suffix) {
+      const duration = 2000;
+      const startTime = performance.now();
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const currentValue = Math.floor(eased * target);
+        if (format === "currency") {
+          element.textContent = formatNumber(currentValue, "currency");
+        } else {
+          element.textContent = formatNumber(currentValue) + (suffix || "");
+        }
+        if (progress < 1) requestAnimationFrame(update);
+        else {
+          if (format === "currency") element.textContent = formatNumber(target, "currency");
+          else element.textContent = formatNumber(target) + (suffix || "");
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    function isIdeaUnlocked(idea) {
+      if (idea.price === "free") return true;
+      return unlockedIdeas.includes(idea.id);
+    }
+
+    /* ============================================================
+       CURSOR PERSONALIZADO
+       ============================================================ */
+    const cursorDot = document.getElementById("cursorDot");
+    const cursorRing = document.getElementById("cursorRing");
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.addEventListener("mousemove", (e) => {
+        cursorDot.style.left = e.clientX + "px";
+        cursorDot.style.top = e.clientY + "px";
+        cursorRing.style.left = e.clientX + "px";
+        cursorRing.style.top = e.clientY + "px";
+      });
+    }
+
+    function attachCursorHover() {
+      document.querySelectorAll("a, button, .idea-card, .filter-pill, .faq-item, .stat-card, .payment-method, .copy-btn, .pricing-card, .testimonial-card").forEach((el) => {
+        if (!el._hasCursorHover) {
+          el._hasCursorHover = true;
+          el.addEventListener("mouseenter", () => cursorRing.classList.add("hover"));
+          el.addEventListener("mouseleave", () => cursorRing.classList.remove("hover"));
+        }
+      });
+    }
+
+    /* ============================================================
+       PARTÍCULAS
+       ============================================================ */
+    const canvas = document.getElementById("particles-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.speedY = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random() * 0.5 + 0.1;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x > canvas.width) this.x = 0;
+        if (this.x < 0) this.x = canvas.width;
+        if (this.y > canvas.height) this.y = 0;
+        if (this.y < 0) this.y = canvas.height;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(124, 92, 255, ${this.opacity})`;
+        ctx.fill();
+      }
+    }
+    for (let i = 0; i < 100; i++) particles.push(new Particle());
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => { p.update(); p.draw(); });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /* ============================================================
+       NAVBAR SCROLL
+       ============================================================ */
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 40) navbar.classList.add("scrolled");
+      else navbar.classList.remove("scrolled");
+    });
+
+    /* ============================================================
+       MENU MOBILE
+       ============================================================ */
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileMenuBackdrop = document.getElementById("mobileMenuBackdrop");
+    const mobileMenuClose = document.getElementById("mobileMenuClose");
+
+    function openMobileMenu() {
+      mobileMenu.classList.add("open");
+      mobileMenuBackdrop.classList.add("open");
+    }
+    function closeMobileMenu() {
+      mobileMenu.classList.remove("open");
+      mobileMenuBackdrop.classList.remove("open");
+    }
+    menuToggle.addEventListener("click", openMobileMenu);
+    mobileMenuClose.addEventListener("click", closeMobileMenu);
+    mobileMenuBackdrop.addEventListener("click", closeMobileMenu);
+    mobileMenu.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", closeMobileMenu);
+    });
+
+    /* ============================================================
+       CARDS DE IDEIAS
+       ============================================================ */
+    const cardsGrid = document.getElementById("cardsGrid");
+
+    function renderCards() {
+      let filtered = IDEAS.filter((idea) => {
+        const matchesFilter = currentFilter === "all" ||
+          (currentFilter === "free" && idea.price === "free") ||
+          (currentFilter === "premium" && idea.price === "premium") ||
+          idea.categoryKey === currentFilter;
+        const matchesSearch = searchQuery === "" ||
+          idea.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          idea.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          idea.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          idea.tools.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        cardsGrid.innerHTML = `
+          <div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted);">
+            <i class="fas fa-search" style="font-size:2.5rem;margin-bottom:16px;display:block;opacity:0.5;"></i>
+            <p style="font-size:1.05rem;color:var(--text-secondary);font-weight:500;">Nenhuma ideia encontrada</p>
+            <p style="font-size:0.85rem;margin-top:8px;">Tente ajustar a pesquisa ou os filtros.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const isPromo = isFridayPromoActive();
+
+      cardsGrid.innerHTML = filtered.map((idea) => {
+        const unlocked = isIdeaUnlocked(idea);
+        const badgeClass = idea.price === "free" ? "badge-free" : (unlocked ? "badge-unlocked" : (isPromo ? "badge-promo" : "badge-premium"));
+        const badgeText = idea.price === "free" ? "GRATUITA" : (unlocked ? "DESBLOQUEADA" : (isPromo ? "🔥 500 Kz" : "PREMIUM 5.000 Kz"));
+        return `
+        <div class="idea-card reveal" data-id="${idea.id}">
+          <div class="card-header">
+            <span class="card-category"><i class="fas ${idea.icon}"></i> ${idea.category}</span>
+            <span class="card-badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <h3 class="card-title">${idea.title}</h3>
+          <p class="card-description">${idea.description}</p>
+          <div class="card-meta">
+            <span class="meta-item"><i class="fas fa-coins"></i> ${idea.investment}</span>
+            <span class="meta-item"><i class="fas fa-signal"></i> ${idea.difficulty}</span>
+            <span class="meta-item"><i class="fas fa-clock"></i> ${idea.timeToStart}</span>
+          </div>
+          <div class="card-tags">
+            ${idea.tools.slice(0, 3).map(t => `<span class="tag"><i class="fas fa-robot"></i> ${t}</span>`).join("")}
+            ${idea.tools.length > 3 ? `<span class="tag">+${idea.tools.length - 3}</span>` : ""}
+          </div>
+          <div class="card-actions">
+            <button class="btn-view" onclick="openModal(${idea.id})">
+              <i class="fas fa-${unlocked ? 'eye' : 'lock'}"></i> ${unlocked ? 'Ver Detalhes' : 'Pré-visualizar'}
+            </button>
+            <button class="btn-fav ${favorites.includes(idea.id) ? "active" : ""}" onclick="toggleFavorite(${idea.id}, event)" aria-label="Favoritar">
+              <i class="fas fa-heart"></i>
+            </button>
+          </div>
+        </div>
+      `;
+      }).join("");
+
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+      attachCursorHover();
+    }
+
+    /* ============================================================
+       FAVORITOS
+       ============================================================ */
+    window.toggleFavorite = function(id, event) {
+      event.stopPropagation();
+      const idx = favorites.indexOf(id);
+      if (idx === -1) favorites.push(id);
+      else favorites.splice(idx, 1);
+      localStorage.setItem("isaac_money_favorites", JSON.stringify(favorites));
+      renderCards();
+    };
+
+    /* ============================================================
+       MODAL
+       ============================================================ */
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalContent = document.getElementById("modalContent");
+    const modalBody = document.getElementById("modalBody");
+
+    window.openModal = function(id) {
+      const idea = IDEAS.find(i => i.id === id);
+      if (!idea) return;
+      const unlocked = isIdeaUnlocked(idea);
+      const isPromo = isFridayPromoActive();
+      const currentPrice = getCurrentPremiumPrice();
+
+      if (idea.price === "premium" && !unlocked) {
+        modalContent.classList.remove("payment-modal");
+        modalBody.innerHTML = `
+          <div style="margin-bottom:12px;">
+            <span class="card-category"><i class="fas ${idea.icon}"></i> ${idea.category}</span>
+            <span class="card-badge ${isPromo ? 'badge-promo' : 'badge-premium'}" style="margin-left:10px;">
+              ${isPromo ? `🔥 PROMO — ${formatPrice(PREMIUM_PRICE_PROMO)} Kz` : `PREMIUM — ${formatPrice(PREMIUM_PRICE_NORMAL)} Kz`}
+            </span>
+          </div>
+          <h2 class="modal-title">${idea.title}</h2>
+          <p class="modal-description">${idea.description}</p>
+          <div class="premium-lock-box ${isPromo ? 'promo-mode' : ''}">
+            <i class="fas fa-lock lock-icon"></i>
+            <h3>Conteúdo Premium Bloqueado</h3>
+            ${isPromo ? `
+              <p>🔥 <strong style="color:var(--fire-glow);">Promoção de Sexta-feira!</strong> Desbloqueie esta ideia por apenas <strong style="color:var(--fire-glow);">${formatPrice(PREMIUM_PRICE_PROMO)} Kz</strong> (em vez de ${formatPrice(PREMIUM_PRICE_NORMAL)} Kz). Aproveite antes que termine!</p>
+              <button class="btn-fire" onclick="openPaymentModal(${idea.id})">
+                <i class="fas fa-fire"></i> Comprar por ${formatPrice(PREMIUM_PRICE_PROMO)} Kz
+              </button>
+            ` : `
+              <p>Desbloqueie esta ideia completa por apenas <strong style="color:var(--gold-glow);">${formatPrice(PREMIUM_PRICE_NORMAL)} Kz</strong>. Inclui roadmap detalhado, análise de mercado aprofundada, fornecedores recomendados e ferramentas de IA avançadas.</p>
+              <button class="btn-premium" onclick="openPaymentModal(${idea.id})">
+                <i class="fas fa-crown"></i> Comprar Premium — ${formatPrice(PREMIUM_PRICE_NORMAL)} Kz
+              </button>
+            `}
+          </div>
+        `;
+      } else {
+        modalContent.classList.remove("payment-modal");
+        modalBody.innerHTML = `
+          <div style="margin-bottom:12px;">
+            <span class="card-category"><i class="fas ${idea.icon}"></i> ${idea.category}</span>
+            <span class="card-badge ${idea.price === "free" ? "badge-free" : "badge-unlocked"}" style="margin-left:10px;">
+              ${idea.price === "free" ? "GRATUITA" : "PREMIUM — DESBLOQUEADA"}
+            </span>
+          </div>
+          <h2 class="modal-title">${idea.title}</h2>
+          <p class="modal-description">${idea.description}</p>
+          <div class="modal-info-grid">
+            <div class="modal-info-item">
+              <i class="fas fa-coins"></i>
+              <div>
+                <div class="modal-info-label">Investimento Inicial</div>
+                <div class="modal-info-value">${idea.investment}</div>
+              </div>
+            </div>
+            <div class="modal-info-item">
+              <i class="fas fa-signal"></i>
+              <div>
+                <div class="modal-info-label">Dificuldade</div>
+                <div class="modal-info-value">${idea.difficulty}</div>
+              </div>
+            </div>
+            <div class="modal-info-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <div class="modal-info-label">Tempo para Começar</div>
+                <div class="modal-info-value">${idea.timeToStart}</div>
+              </div>
+            </div>
+            <div class="modal-info-item">
+              <i class="fas fa-star"></i>
+              <div>
+                <div class="modal-info-label">Acesso</div>
+                <div class="modal-info-value">${idea.price === "free" ? "Gratuito" : "Premium"}</div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-section">
+            <h4><i class="fas fa-thumbs-up"></i> Benefícios</h4>
+            <ul>
+              ${idea.benefits.map(b => `<li><i class="fas fa-check-circle"></i> ${b}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="modal-section">
+            <h4><i class="fas fa-robot"></i> Ferramentas de IA Recomendadas</h4>
+            <div class="tools-list">
+              ${idea.tools.map(t => `<span class="tool-tag"><i class="fas fa-microchip"></i> ${t}</span>`).join("")}
+            </div>
+          </div>
+          <div class="modal-cta">
+            <button class="btn-premium" onclick="closeModal()">
+              <i class="fas fa-check"></i> Fechar
+            </button>
+          </div>
+        `;
+      }
+
+      modalOverlay.classList.add("active");
+      document.body.style.overflow = "hidden";
+    };
+
+    window.closeModal = function() {
+      modalOverlay.classList.remove("active");
+      document.body.style.overflow = "";
+    };
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    /* ============================================================
+       SISTEMA DE PAGAMENTO PREMIUM
+       ============================================================ */
+    window.openPaymentModal = function(ideaId) {
+      currentIdeaId = ideaId;
+      selectedPaymentMethod = "kofi";
+      const idea = IDEAS.find(i => i.id === ideaId);
+      const isPromo = isFridayPromoActive();
+      const currentPrice = getCurrentPremiumPrice();
+      const priceFormatted = formatPrice(currentPrice);
+
+      modalContent.classList.add("payment-modal");
+      modalBody.innerHTML = `
+        <div style="margin-bottom:12px;">
+          <span class="card-category"><i class="fas fa-crown"></i> Pagamento Premium</span>
+          <span class="card-badge ${isPromo ? 'badge-promo' : 'badge-premium'}" style="margin-left:10px;">
+            ${isPromo ? `🔥 ${priceFormatted} Kz` : `${priceFormatted} Kz`}
+          </span>
+        </div>
+        <h2 class="modal-title">Desbloquear Ideia Premium</h2>
+        <p class="modal-description">
+          Para desbloquear <strong style="color:#fff;">${idea.title}</strong>, escolha um método de pagamento e efetue o pagamento de <strong style="color:${isPromo ? 'var(--fire-glow)' : 'var(--gold-glow)'};">${priceFormatted} Kz</strong>.
+        </p>
+
+        <div class="payment-price-box ${isPromo ? 'promo' : ''}">
+          <div class="payment-price-amount">${priceFormatted} Kz</div>
+          <div class="payment-price-label">
+            <strong>Pagamento único</strong>
+            Acesso vitalício à ideia
+            ${isPromo ? `<span class="payment-promo-tag"><i class="fas fa-fire"></i> Promoção Sexta-feira</span>` : ``}
+          </div>
+        </div>
+
+        <h4 style="margin-bottom:14px;font-size:0.95rem;color:#fff;"><i class="fas fa-credit-card" style="color:var(--accent-2);margin-right:8px;"></i>Escolha o método de pagamento</h4>
+        <div class="payment-methods" id="paymentMethods">
+          <div class="payment-method pm-kofi active" data-method="kofi" onclick="selectPaymentMethod('kofi')">
+            <div class="payment-method-icon"><i class="fas fa-mug-hot"></i></div>
+            <div class="payment-method-name">Ko-fi</div>
+            <div class="payment-method-desc">Pagamento online</div>
+          </div>
+          <div class="payment-method pm-express" data-method="express" onclick="selectPaymentMethod('express')">
+            <div class="payment-method-icon"><i class="fas fa-mobile-alt"></i></div>
+            <div class="payment-method-name">Express</div>
+            <div class="payment-method-desc">Pagamento móvel</div>
+          </div>
+          <div class="payment-method pm-bank" data-method="bank" onclick="selectPaymentMethod('bank')">
+            <div class="payment-method-icon"><i class="fas fa-university"></i></div>
+            <div class="payment-method-name">Transferência</div>
+            <div class="payment-method-desc">BAI</div>
+          </div>
+        </div>
+
+        <div class="payment-details-box active" id="paymentDetailsBox"></div>
+
+        <div class="payment-message-box">
+          <i class="fas fa-check-circle"></i>
+          <div class="message-content">
+            <strong>Pagamento realizado?</strong>
+            Envie o comprovativo para o WhatsApp:
+            <span class="phone-number">${WHATSAPP_DISPLAY}</span>
+            <br>
+            Após a confirmação do pagamento, a sua conta será ativada.
+          </div>
+        </div>
+
+        <button class="whatsapp-btn" onclick="sendProofViaWhatsApp()">
+          <i class="fab fa-whatsapp"></i> Enviar Comprovativo no WhatsApp
+        </button>
+
+        <div class="modal-cta" style="justify-content:center;margin-top:20px;">
+          <button class="btn-ghost" onclick="closeModal()">
+            <i class="fas fa-times"></i> Cancelar
+          </button>
+        </div>
+      `;
+
+      renderPaymentDetails();
+      modalOverlay.classList.add("active");
+      document.body.style.overflow = "hidden";
+      attachCursorHover();
+    };
+
+    window.selectPaymentMethod = function(method) {
+      selectedPaymentMethod = method;
+      document.querySelectorAll(".payment-method").forEach(el => {
+        el.classList.toggle("active", el.dataset.method === method);
+      });
+      renderPaymentDetails();
+    };
+
+    function renderPaymentDetails() {
+      const box = document.getElementById("paymentDetailsBox");
+      if (!box) return;
+      const isPromo = isFridayPromoActive();
+      const currentPrice = getCurrentPremiumPrice();
+      const priceFormatted = formatPrice(currentPrice);
+
+      if (selectedPaymentMethod === "kofi") {
+        box.innerHTML = `
+          <h4><i class="fas fa-mug-hot"></i> Pagamento via Ko-fi</h4>
+          <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:16px;line-height:1.6;">
+            Clique no botão abaixo para ser redirecionado para a nossa página Ko-fi.
+            Lá poderá efetuar o pagamento de <strong style="color:${isPromo ? 'var(--fire-glow)' : 'var(--gold-glow)'};">${priceFormatted} Kz</strong> de forma segura.
+          </p>
+          <button class="btn-premium" onclick="window.open('${KO_FI_URL}', '_blank')" style="width:100%;justify-content:center;padding:14px;">
+            <i class="fas fa-external-link-alt"></i> Ir para Ko-fi — Pagar ${priceFormatted} Kz
+          </button>
+        `;
+      } else if (selectedPaymentMethod === "express") {
+        box.innerHTML = `
+          <h4><i class="fas fa-mobile-alt"></i> Pagamento via Express</h4>
+          <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:16px;line-height:1.6;">
+            Efetue o pagamento através do número Express abaixo. O valor a transferir é de <strong style="color:${isPromo ? 'var(--fire-glow)' : 'var(--gold-glow)'};">${priceFormatted} Kz</strong>.
+          </p>
+          <div class="bank-detail-row">
+            <div>
+              <div class="label">Número Express</div>
+              <div class="value" style="font-size:1.15rem;letter-spacing:1px;">${EXPRESS_NUMBER}</div>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard('${EXPRESS_NUMBER.replace(/\s/g, '')}', this)">
+              <i class="fas fa-copy"></i> Copiar
+            </button>
+          </div>
+          <div class="bank-detail-row">
+            <div>
+              <div class="label">Valor</div>
+              <div class="value" style="color:${isPromo ? 'var(--fire-glow)' : 'var(--gold-glow)'};">${priceFormatted} Kz</div>
+            </div>
+          </div>
+        `;
+      } else if (selectedPaymentMethod === "bank") {
+        box.innerHTML = `
+          <h4><i class="fas fa-university"></i> Transferência Bancária</h4>
+          <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:16px;line-height:1.6;">
+            Efetue uma transferência bancária para os dados abaixo. O valor a transferir é de <strong style="color:${isPromo ? 'var(--fire-glow)' : 'var(--gold-glow)'};">${priceFormatted} Kz</strong>.
+          </p>
+          <div class="bank-detail-row">
+            <div>
+              <div class="label">Banco</div>
+              <div class="value">${BANK_NAME}</div>
+            </div>
+          </div>
+          <div class="bank-detail-row">
+            <div>
+              <div class="label">Titular</div>
+              <div class="value">${BANK_HOLDER}</div>
+            </div>
+          </div>
+          <div class="bank-detail-row">
+            <div>
+              <div class="label">IBAN</div>
+              <div class="value" style="font-size:0.78rem;letter-spacing:0.5px;">${BANK_IBAN}</div>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard('${BANK_IBAN}', this)">
+              <i class="fas fa-copy"></i> Copiar
+            </button>
+          </div>
+          <div class="bank-detail-row">
+            <div>
+              <div class="label">Valor</div>
+              <div class="value" style="color:${isPromo ? 'var(--fire-glow)' : 'var(--gold-glow)'};">${priceFormatted} Kz</div>
+            </div>
+          </div>
+        `;
+      }
+      attachCursorHover();
+    }
+
+    window.copyToClipboard = function(text, btn) {
+      function fallback() {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand("copy");
+          markCopied(btn);
+        } catch (e) {
+          alert("Não foi possível copiar. Por favor, copie manualmente.");
+        }
+        document.body.removeChild(textarea);
+      }
+      function markCopied(btnEl) {
+        const originalHTML = btnEl.innerHTML;
+        btnEl.classList.add("copied");
+        btnEl.innerHTML = '<i class="fas fa-check"></i> Copiado';
+        setTimeout(() => {
+          btnEl.classList.remove("copied");
+          btnEl.innerHTML = originalHTML;
+        }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => markCopied(btn)).catch(() => fallback());
+      } else {
+        fallback();
+      }
+    };
+
+    window.sendProofViaWhatsApp = function() {
+      const message = encodeURIComponent(WHATSAPP_MESSAGE);
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+      window.open(url, "_blank");
+    };
+
+    /* ============================================================
+       FILTROS E PESQUISA
+       ============================================================ */
+    document.querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentFilter = pill.dataset.filter;
+        renderCards();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    /* ============================================================
+       FAQ
+       ============================================================ */
+    const faqContainer = document.getElementById("faqContainer");
+    faqContainer.innerHTML = FAQS.map((faq, idx) => `
+      <div class="faq-item reveal" onclick="toggleFaq(${idx})">
+        <div class="faq-question">
+          <span>${faq.q}</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer"><p>${faq.a}</p></div>
+      </div>
+    `).join("");
+
+    window.toggleFaq = function(idx) {
+      const items = document.querySelectorAll(".faq-item");
+      items.forEach((item, i) => {
+        if (i === idx) item.classList.toggle("active");
+        else item.classList.remove("active");
+      });
+    };
+
+    /* ============================================================
+       DEPOIMENTOS
+       ============================================================ */
+    const testimonialsGrid = document.getElementById("testimonialsGrid");
+    testimonialsGrid.innerHTML = TESTIMONIALS.map((t) => `
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"${t.text}"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">${t.avatar}</div>
+          <div>
+            <div class="testimonial-name">${t.name}</div>
+            <div class="testimonial-role">${t.role}</div>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    /* ============================================================
+       SCROLL REVEAL
+       ============================================================ */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          if (entry.target.classList.contains("stat-card")) {
+            const numberEl = entry.target.querySelector(".stat-number");
+            if (numberEl && !numberEl.dataset.animated) {
+              numberEl.dataset.animated = "true";
+              const target = parseFloat(numberEl.dataset.target);
+              const format = numberEl.dataset.format;
+              const suffix = numberEl.dataset.suffix || "";
+              animateNumber(numberEl, target, format, suffix);
+            }
+          }
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    /* ============================================================
+       BOTÕES PRINCIPAIS
+       ============================================================ */
+    document.getElementById("exploreNowBtn").addEventListener("click", () => {
+      document.getElementById("explore").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("watchDemoBtn").addEventListener("click", () => {
+      const premiumIdeas = IDEAS.filter(i => i.price === "premium");
+      openModal(premiumIdeas[0].id);
+    });
+
+    document.getElementById("dashboardBtn").addEventListener("click", showDashboard);
+    document.getElementById("mobileDashboardBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      showDashboard();
+    });
+
+    function showDashboard() {
+      const favCount = favorites.length;
+      const unlockedCount = unlockedIdeas.length;
+      const premiumCount = IDEAS.filter(i => i.price === "premium").length;
+      const isPromo = isFridayPromoActive();
+      modalContent.classList.remove("payment-modal");
+      modalBody.innerHTML = `
+        <div style="margin-bottom:12px;">
+          <span class="card-category"><i class="fas fa-chart-pie"></i> Dashboard</span>
+        </div>
+        <h2 class="modal-title">O Meu Dashboard</h2>
+        <p class="modal-description">Visão geral do seu progresso na plataforma Isaac Money.</p>
+        <div class="modal-info-grid">
+          <div class="modal-info-item">
+            <i class="fas fa-heart" style="color:#ff4d6d;"></i>
+            <div>
+              <div class="modal-info-label">Favoritos</div>
+              <div class="modal-info-value">${favCount} ideia${favCount !== 1 ? 's' : ''}</div>
+            </div>
+          </div>
+          <div class="modal-info-item">
+            <i class="fas fa-unlock" style="color:var(--success);"></i>
+            <div>
+              <div class="modal-info-label">Premium Desbloqueadas</div>
+              <div class="modal-info-value">${unlockedCount} de ${premiumCount}</div>
+            </div>
+          </div>
+          <div class="modal-info-item">
+            <i class="fas fa-lightbulb" style="color:var(--gold);"></i>
+            <div>
+              <div class="modal-info-label">Total de Ideias</div>
+              <div class="modal-info-value">${IDEAS.length} disponíveis</div>
+            </div>
+          </div>
+          <div class="modal-info-item">
+            <i class="fas fa-gift" style="color:var(--cyan);"></i>
+            <div>
+              <div class="modal-info-label">Gratuitas</div>
+              <div class="modal-info-value">${IDEAS.filter(i => i.price === "free").length} ideias</div>
+            </div>
+          </div>
+        </div>
+        ${isPromo ? `
+          <div style="background:linear-gradient(135deg,rgba(255,107,53,0.15),rgba(245,179,66,0.1));border:1px solid rgba(255,107,53,0.4);border-radius:16px;padding:18px;text-align:center;margin-bottom:16px;">
+            <i class="fas fa-fire" style="color:var(--fire-glow);font-size:1.5rem;margin-bottom:8px;display:block;"></i>
+            <p style="color:#fff;font-size:0.95rem;font-weight:600;margin-bottom:6px;">🔥 Promoção de Sexta-feira ativa!</p>
+            <p style="color:var(--text-secondary);font-size:0.85rem;">Todas as ideias Premium estão por apenas 500 Kz hoje.</p>
+          </div>
+        ` : ''}
+        <div style="background:rgba(124,92,255,0.1);border:1px solid rgba(124,92,255,0.3);border-radius:16px;padding:20px;text-align:center;">
+          <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:14px;line-height:1.6;">
+            ${unlockedCount < premiumCount ? `Desbloqueie todas as ideias Premium por apenas ${isPromo ? '500' : '5.000'} Kz cada.` : 'Parabéns! Já desbloqueou todas as ideias Premium! 🎉'}
+          </p>
+          ${unlockedCount < premiumCount ? `
+            <button class="btn-premium" onclick="closeModal(); document.getElementById('explore').scrollIntoView({behavior:'smooth'});" style="margin:0 auto;">
+              <i class="fas fa-crown"></i> Explorar Premium
+            </button>
+          ` : ''}
+        </div>
+        <div class="modal-cta">
+          <button class="btn-premium" onclick="closeModal()">
+            <i class="fas fa-check"></i> Fechar
+          </button>
+        </div>
+      `;
+      modalOverlay.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    document.getElementById("premiumBtn").addEventListener("click", () => {
+      const premiumIdeas = IDEAS.filter(i => i.price === "premium");
+      openPaymentModal(premiumIdeas[0].id);
+    });
+
+    document.getElementById("mobilePremiumBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      const premiumIdeas = IDEAS.filter(i => i.price === "premium");
+      openPaymentModal(premiumIdeas[0].id);
+    });
+
+    document.getElementById("pricingPremiumBtn").addEventListener("click", () => {
+      const premiumIdeas = IDEAS.filter(i => i.price === "premium");
+      openPaymentModal(premiumIdeas[0].id);
+    });
+
+    document.getElementById("pricingEnterpriseBtn").addEventListener("click", () => {
+      const message = encodeURIComponent("Olá! Tenho interesse no plano Empresarial do Isaac Money. Podem enviar-me mais informações?");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+    });
+
+    /* ============================================================
+       LOADING SCREEN
+       ============================================================ */
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("loader").classList.add("hidden");
+      }, 1600);
+    });
+
+    /* ============================================================
+       INICIALIZAÇÃO
+       ============================================================ */
+    renderCards();
+    attachCursorHover();
+    initPromoSystem();
+  </script>
+</body>
+</html>
+```
